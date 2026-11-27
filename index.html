@@ -1,130 +1,495 @@
 <!doctype html>
-<html lang="fr" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#07111f" />
-    <meta name="description" content="Portfolio de Lacina Sidibe, étudiant ingénieur en robotique et IA à la recherche d'un PFE 2027 en autonomie mobile." />
-    <meta property="og:title" content="Lacina Sidibe — Robotique & IA" />
-    <meta property="og:description" content="Autonomie mobile, ROS 2, perception multi-capteurs et navigation robotique." />
-    <meta property="og:type" content="website" />
-    <title>Lacina Sidibe — Robotique & IA</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: { ink: "#07111f", panel: "#0d1b2e", cyan: "#54d7ff" },
-            fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] }
-          }
-        }
-      };
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body class="bg-ink text-slate-200 antialiased">
-    <div class="scroll-progress" aria-hidden="true"></div>
-    <header class="site-header">
-      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Navigation principale">
-        <a href="#accueil" class="brand">LS<span>.</span></a>
-        <div class="hidden gap-7 text-sm text-slate-400 sm:flex">
-          <a class="nav-link" href="#profil">Profil</a><a class="nav-link" href="#projet-phare">Projet phare</a>
-          <a class="nav-link" href="#projets">Projets</a><a class="nav-link" href="#contact">Contact</a>
-        </div>
-        <a href="#contact" class="nav-cta">PFE 2027 <span>↗</span></a>
-      </nav>
-    </header>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lacina Sidibé · Robotique & IA</title>
+  <meta name="description" content="Portfolio de Lacina Sidibé, élève-ingénieur en dernière année Robotique & IA : navigation autonome ROS 2, perception humaine, ros2_control, simulation vers robot réel. En recherche d'un PFE 2027." />
+  <meta name="theme-color" content="#06090f" />
+  <meta name="author" content="Lacina Sidibé" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lacina Sidibé · Robotique & IA" />
+  <meta property="og:description" content="Navigation autonome, perception humaine, ros2_control et simulation vers robot réel. En recherche d'un PFE 2027." />
+  <meta property="og:url" content="https://lacinasidibe114-sudo.github.io/lacina-portfolio/" />
+  <meta property="og:image" content="https://lacinasidibe114-sudo.github.io/lacina-portfolio/assets/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script>
+    document.documentElement.classList.replace("no-js", "js");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reduced-motion");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-    <main>
-      <section id="accueil" class="hero-grid relative overflow-hidden">
-        <div class="hero-noise" aria-hidden="true"></div>
-        <div class="mx-auto grid min-h-screen max-w-6xl items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-[1.05fr_.95fr]">
-          <div class="reveal">
-            <div class="eyebrow"><span class="status-dot"></span> Disponible pour un PFE 2027</div>
-            <h1 class="mt-6 max-w-4xl text-5xl font-extrabold leading-[.94] tracking-tight text-white sm:text-7xl">Lacina<br /><span class="text-gradient">Sidibe.</span></h1>
-            <p class="mt-7 max-w-2xl text-xl leading-relaxed text-slate-300">Étudiant ingénieur en <strong class="text-white">Robotique & IA</strong>, spécialisé en autonomie mobile multimodale.</p>
-            <p class="mt-4 max-w-2xl leading-relaxed text-slate-400">Je transforme des capteurs, des modèles d'IA et des algorithmes de contrôle en systèmes robotiques qui perçoivent, décident et agissent.</p>
-            <div class="mt-9 flex flex-wrap gap-3">
-              <a class="button-primary" href="#projet-phare">Découvrir mon travail <span>↓</span></a>
-              <a class="button-secondary" href="assets/cv-lacina-sidibe.pdf" download>Télécharger mon CV <span>↗</span></a>
-            </div>
-            <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-slate-500"><span>Fès, Maroc</span><span>ROS 2 · Nav2 · IA</span><span>Simulation → réel</span></div>
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" data-nav>
+    <div class="nav__inner container">
+      <a class="nav__brand" href="#accueil" aria-label="Accueil">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" /><path d="M9 9v14h7M19 22.2c1 .6 2.2.9 3.4.9 2 0 3.4-1 3.4-2.6 0-3.6-6.6-2.2-6.6-6 0-1.5 1.4-2.6 3.3-2.6 1.1 0 2.1.3 2.9.8" /></svg>
+        <span>Lacina Sidibé</span>
+      </a>
+      <nav class="nav__links" aria-label="Navigation principale">
+        <a href="#profil" data-link>Profil</a>
+        <a href="#recherche" data-link>Recherche</a>
+        <a href="#projets" data-link>Projets</a>
+        <a href="#parcours" data-link>Parcours</a>
+        <a href="#competences" data-link>Compétences</a>
+      </nav>
+      <a class="btn btn--small btn--accent nav__cta" href="#contact" data-magnetic>Me contacter</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="menu-mobile" data-menu hidden>
+      <a href="#profil">Profil</a>
+      <a href="#recherche">Recherche</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" data-slam aria-hidden="true"></canvas>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="pill" data-hero-item><span class="pill__dot"></span>Disponible pour un PFE en 2027</p>
+        <h1 class="hero__title" id="hero-title" aria-label="Lacina Sidibé">
+          <span class="line"><span data-hero-line>Lacina</span></span>
+          <span class="line"><span data-hero-line class="hero__title-accent">Sidibé<i>.</i></span></span>
+        </h1>
+        <p class="hero__lead" data-hero-item>
+          Élève-ingénieur en dernière année <strong>Robotique &amp; IA</strong>. Je construis des robots mobiles qui
+          perçoivent, décident et agissent, d'abord en simulation puis sur du vrai matériel.
+        </p>
+        <p class="hero__rotator" data-hero-item>
+          <span class="mono">Spécialité</span>
+          <span class="rotator" data-rotator aria-live="polite">
+            <span>Navigation autonome ROS 2</span>
+            <span>Perception humaine</span>
+            <span>Interfaces ros2_control</span>
+            <span>Simulation vers robot réel</span>
+          </span>
+        </p>
+        <div class="hero__actions" data-hero-item>
+          <a class="btn btn--accent" href="#projets" data-magnetic>Voir les projets <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="https://github.com/lacinasidibe114-sudo" target="_blank" rel="noopener" data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <ul class="hero__meta mono" data-hero-item>
+          <li>Fès, Maroc · mobile France / Canada</li>
+          <li>ROS 2 · Nav2 · MoveIt 2 · ros2_control</li>
+        </ul>
+      </div>
+
+      <aside class="hud mono" aria-hidden="true" data-hud>
+        <div class="hud__row hud__title"><span class="hud__live"></span>slam_toolbox · simulation en direct</div>
+        <div class="hud__row"><span>/scan</span><b data-hud-rays>240 rayons · 10 Hz</b></div>
+        <div class="hud__row"><span>pose</span><b data-hud-pose>x 0.00 · y 0.00 · θ 0°</b></div>
+        <div class="hud__row"><span>carte</span><b data-hud-map>0 cellules</b></div>
+        <div class="hud__row"><span>sécurité</span><b data-hud-safety class="ok">LIBRE</b></div>
+        <div class="hud__hint">Déplacez la souris : le LiDAR vous détecte.</div>
+      </aside>
+
+      <a class="scroll-cue mono" href="#profil" aria-label="Faire défiler vers le profil"><span></span>défiler</a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>ROS 2</span><span>Nav2</span><span>SLAM Toolbox</span><span>AMCL</span><span>RTAB-Map</span><span>robot_localization</span><span>MoveIt 2</span><span>ros2_control</span><span>Gazebo</span><span>Isaac Sim</span><span>Isaac Lab</span><span>YOLO</span><span>MediaPipe</span><span>CLIP</span><span>Logique floue</span><span>PSO</span><span>C++</span><span>Python</span><span>Arduino</span><span>Docker</span>
+      </div>
+    </div>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="section" id="profil" aria-labelledby="profil-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>01 · Profil</p>
+          <h2 class="section__title" id="profil-title" data-split>Du capteur au moteur, <em>sans boîte noire.</em></h2>
+        </header>
+        <div class="profil">
+          <div class="profil__text">
+            <p data-reveal>Je suis en dernière année du cycle ingénieur <strong>Robotique &amp; Intelligence Artificielle</strong> à l'Université Euro-Méditerranéenne de Fès. Mon terrain de jeu : les robots mobiles autonomes, de la perception jusqu'à la commande des moteurs.</p>
+            <p data-reveal>J'aime comprendre chaque couche. J'écris le firmware Arduino et l'interface <code>ros2_control</code> en C++, je configure Nav2 puis je réimplémente A* pour savoir ce qu'il fait, je compare cinq méthodes de détection de chute avant d'en choisir une.</p>
+            <p data-reveal>Je cherche un <strong>PFE en 2027</strong> en laboratoire ou en R&amp;D, sur l'autonomie mobile, la perception robuste ou la robotique multimodale, où l'on mesure les résultats et où l'on analyse les échecs.</p>
           </div>
-          <div class="reveal relative mx-auto w-full max-w-md">
-            <div class="orb"></div>
-            <div class="terminal-card relative z-10 overflow-hidden rounded-2xl border border-cyan/20 bg-panel/90">
-              <div class="flex items-center gap-2 border-b border-white/10 px-5 py-4"><i></i><i></i><i></i><span class="ml-auto font-mono text-[10px] text-slate-500">autonomy_stack.launch.py</span></div>
-              <div class="terminal-body">
-                <p><span class="syntax-cyan">ros2</span> launch autonomy_stack robot.launch.py</p>
-                <p class="terminal-muted"># perception → localization → action</p>
-                <p><span class="syntax-green">/camera/rgb</span> <span class="terminal-muted">→ perception</span></p>
-                <p><span class="syntax-green">/scan + /imu</span> <span class="terminal-muted">→ localization</span></p>
-                <p><span class="syntax-green">/cmd_vel</span> <span class="terminal-muted">→ safe control</span></p>
-                <br />
-                <p><span class="syntax-cyan">[OK]</span> map loaded <span class="syntax-green">0 collisions</span></p>
-                <p><span class="syntax-cyan">[OK]</span> Nav2 lifecycle <span class="syntax-green">active</span></p>
-                <p><span class="syntax-cyan">[OK]</span> system status <span class="syntax-green">autonomous</span></p>
+          <div class="stats">
+            <div class="stat" data-reveal><b data-count="18">0</b><span>projets robotiques publiés et documentés</span></div>
+            <div class="stat" data-reveal><b data-count="5">0</b><span>interfaces <code>ros2_control</code> écrites en C++</span></div>
+            <div class="stat" data-reveal><b data-count="6">0</b><span>détecteurs de chute comparés dans un même cadre ROS 2</span></div>
+            <div class="stat" data-reveal><b data-count="82.5" data-decimals="1" data-suffix=" h">0</b><span>de formation certifiante ROS 2 (odométrie, localisation, navigation)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECHERCHE ============ -->
+    <section class="section section--alt" id="recherche" aria-labelledby="recherche-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>02 · Expérience de recherche</p>
+          <h2 class="section__title" id="recherche-title" data-split>Optimiser un contrôleur flou, <em>sans deviner.</em></h2>
+        </header>
+
+        <div class="research">
+          <div class="research__intro">
+            <p class="research__where mono" data-reveal>Laboratoire de Mathématiques · UEMF · juin à août 2026</p>
+            <p data-reveal>Mon robot suiveur de personne utilisait un contrôleur flou de Mamdani réglé à la main. Il perdait sa cible jusqu'à 90 % du temps lors des traversées et pouvait heurter la personne à son retour. En stage, j'ai optimisé ses fonctions d'appartenance par <strong>essaim particulaire (PSO)</strong>, sans modifier la base de règles experte.</p>
+            <ul class="chips" data-reveal>
+              <li>15 paramètres optimisés</li>
+              <li>Champ de vision ±33°</li>
+              <li>Latence 0,3 s</li>
+              <li>6 scénarios de poursuite</li>
+              <li>Graines fixes · CRN</li>
+            </ul>
+            <figure class="mf" data-reveal>
+              <figcaption class="mono"><span>Partition floue « distance »</span><span class="mf__state" data-mf-state>réglage manuel</span></figcaption>
+              <svg viewBox="0 0 400 150" data-mf role="img" aria-label="Illustration : le PSO déplace les nœuds des fonctions d'appartenance">
+                <g class="mf__grid"><line x1="20" y1="120" x2="390" y2="120" /><line x1="20" y1="20" x2="390" y2="20" /></g>
+                <path class="mf__set mf__set--a" />
+                <path class="mf__set mf__set--b" />
+                <path class="mf__set mf__set--c" />
+                <path class="mf__set mf__set--d" />
+                <g class="mf__labels mono"><text x="20" y="140">0,5 m</text><text x="360" y="140">5 m</text><text x="0" y="24">μ=1</text></g>
+              </svg>
+              <p class="mf__note">Illustration du principe : le PSO déplace les nœuds des partitions (trapèzes et triangles de Ruspini).</p>
+            </figure>
+          </div>
+
+          <div class="results" data-results>
+            <div class="result">
+              <div class="result__head"><span>Coût de poursuite</span><b class="accent">−91,7 %</b></div>
+              <div class="bar"><span class="bar__fill bar__fill--before" style="--w:100%"></span><em>17,92</em></div>
+              <div class="bar"><span class="bar__fill" style="--w:8.3%"></span><em>1,49</em></div>
+              <p class="result__note">Avant puis après PSO, approche mixte, entraînement.</p>
+            </div>
+            <div class="result">
+              <div class="result__head"><span>Perte de cible (traversées)</span><b class="accent">0 %</b></div>
+              <div class="bar"><span class="bar__fill bar__fill--before" style="--w:90%"></span><em>26 à 90 %</em></div>
+              <div class="bar"><span class="bar__fill" style="--w:0.6%"></span><em>0 %</em></div>
+              <p class="result__note">Sur les scénarios critiques de traversée.</p>
+            </div>
+            <div class="result-grid">
+              <div class="result result--mini"><b data-count="95.4" data-decimals="1" data-prefix="−" data-suffix=" %">0</b><span>de coût en validation</span></div>
+              <div class="result result--mini"><b data-count="6" data-suffix="/6">0</b><span>scénarios sans collision</span></div>
+              <div class="result result--mini"><b data-count="1.04" data-decimals="2">0</b><span>ratio validation / entraînement : pas de surapprentissage</span></div>
+              <div class="result result--mini"><b data-count="12" data-prefix="9–" data-suffix=" %">0</b><span>d'avance des partitions mixtes sur les trapèzes seuls</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETS PHARES ============ -->
+    <section class="section" id="projets" aria-labelledby="projets-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>03 · Projets phares</p>
+          <h2 class="section__title" id="projets-title" data-split>Construire, mesurer, <em>itérer.</em></h2>
+          <p class="section__sub" data-reveal>Chaque visuel ci-dessous tourne en direct dans votre navigateur : les algorithmes sont réellement exécutés.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card card--feature bento__wide" data-card>
+            <div class="card__visual"><canvas data-visual="pose" aria-hidden="true"></canvas><span class="card__badge mono" data-pose-label>DEBOUT · ratio 0,42</span></div>
+            <div class="card__body">
+              <p class="card__cat mono">Perception et IA</p>
+              <h3>Perception humaine pour robot d'assistance</h3>
+              <p>Cinq méthodes de détection de chute publiées en 2025 et une approche <em>zero-shot</em> CLIP, réimplémentées en nœuds ROS 2 comparables. Suivi de personne par contrôleur flou avec fusion LiDAR + caméra et verrouillage d'identité ByteTrack.</p>
+              <ul class="tags"><li>ROS 2</li><li>YOLO</li><li>MediaPipe</li><li>CLIP</li><li>Logique floue</li></ul>
+              <div class="card__links">
+                <a href="https://github.com/lacinasidibe114-sudo/Vision_ws" target="_blank" rel="noopener">Vision_ws <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/lacinasidibe114-sudo/fall_robot" target="_blank" rel="noopener">fall_robot <span aria-hidden="true">↗</span></a>
               </div>
             </div>
-            <div class="floating-badge badge-one">01 <span>Percevoir</span></div>
-            <div class="floating-badge badge-two">02 <span>Décider</span></div>
-            <div class="floating-badge badge-three">03 <span>Agir</span></div>
-          </div>
-        </div>
-        <a class="scroll-cue" href="#profil" aria-label="Faire défiler vers le profil"><span></span> Faire défiler</a>
-      </section>
+          </article>
 
-      <section id="profil" class="section-shell">
-        <div class="section-kicker">01 / Profil</div>
-        <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <div><h2 class="section-title">La curiosité<br /><span class="text-gradient">en mouvement.</span></h2></div>
-          <div class="space-y-5 leading-relaxed text-slate-400">
-            <p>En dernière année du cycle ingénieur Robotique & Intelligence Artificielle à l'Université Euro-Méditerranéenne de Fès, je m'intéresse aux robots capables d'évoluer de façon fiable dans des environnements réels.</p>
-            <p>Mon approche combine <strong class="text-slate-200">perception multi-capteurs</strong>, <strong class="text-slate-200">localisation</strong>, <strong class="text-slate-200">navigation ROS 2</strong> et validation expérimentale. Je cherche un environnement R&D où je peux mesurer les performances, comprendre les échecs et améliorer le système.</p>
-            <div class="profile-facts"><div><strong>2027</strong><span>Année de PFE</span></div><div><strong>ROS 2</strong><span>Stack principale</span></div><div><strong>Fès</strong><span>Mobilité France / Canada</span></div></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projet-phare" class="section-shell border-t border-white/5">
-        <div class="section-kicker">02 / Projet phare</div>
-        <div class="mb-10 grid gap-6 lg:grid-cols-[1fr_1.3fr]"><div><h2 class="section-title">Un robot qui<br /><span class="text-gradient">comprend et agit.</span></h2></div><p class="max-w-xl text-slate-400">Une architecture de recherche pour comprendre une instruction humaine, ancrer le langage dans la scène, naviguer avec sûreté et exécuter une action vérifiable.</p></div>
-        <div class="grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
-          <div class="architecture-card">
-            <div class="architecture-header"><span>ARCHITECTURE / FLUX DE DONNÉES</span><span class="live-label"><i></i> SIMULATION ACTIVE</span></div>
-            <div class="flow">
-              <div class="flow-node"><span class="node-icon">◉</span><strong>Perception</strong><small>RGB-D · LiDAR · IMU</small></div><span class="flow-arrow">→</span>
-              <div class="flow-node active-node"><span class="node-icon">◎</span><strong>Décision</strong><small>LLM/VLM · ROS 2</small></div><span class="flow-arrow">→</span>
-              <div class="flow-node"><span class="node-icon">⌁</span><strong>Action</strong><small>Nav2 · Contrôle</small></div>
+          <article class="card card--feature" data-card>
+            <div class="card__visual"><canvas data-visual="astar" aria-hidden="true"></canvas><span class="card__badge mono" data-astar-label>A* · recherche</span></div>
+            <div class="card__body">
+              <p class="card__cat mono">Navigation et SLAM</p>
+              <h3>Capture the Flag</h3>
+              <p>Stack Nav2 personnalisée (arbres de comportement, lisseur), planificateurs A* et Dijkstra écrits de zéro et arrêt de sécurité LiDAR à trois zones.</p>
+              <ul class="tags"><li>Nav2</li><li>AMCL</li><li>A*</li><li>Behavior Trees</li></ul>
+              <div class="card__links"><a href="https://github.com/lacinasidibe114-sudo/training" target="_blank" rel="noopener">training <span aria-hidden="true">↗</span></a></div>
             </div>
-            <div class="architecture-footer"><span>Latence mesurée</span><strong>En cours de benchmark</strong><span class="pulse-line"></span></div>
+          </article>
+
+          <article class="card card--feature" data-card>
+            <div class="card__visual card__visual--svg">
+              <svg viewBox="0 0 360 200" class="flow" aria-hidden="true">
+                <path id="flow-down" class="flow__path" d="M40 40 H180 V100 H320" />
+                <path id="flow-up" class="flow__path flow__path--back" d="M320 160 H180 V100 M180 160 H40" />
+                <g class="flow__nodes mono">
+                  <g transform="translate(40 40)"><rect x="-34" y="-14" width="68" height="28" rx="7" /><text y="4">/cmd_vel</text></g>
+                  <g transform="translate(180 40)"><rect x="-46" y="-14" width="92" height="28" rx="7" /><text y="4">diff_drive</text></g>
+                  <g transform="translate(180 100)"><rect x="-50" y="-14" width="100" height="28" rx="7" class="hl" /><text y="4">ros2_control</text></g>
+                  <g transform="translate(320 100)"><rect x="-34" y="-14" width="68" height="28" rx="7" /><text y="4">Arduino</text></g>
+                  <g transform="translate(320 160)"><rect x="-34" y="-14" width="68" height="28" rx="7" /><text y="4">PID ×2</text></g>
+                  <g transform="translate(180 160)"><rect x="-46" y="-14" width="92" height="28" rx="7" /><text y="4">encodeurs</text></g>
+                  <g transform="translate(40 160)"><rect x="-34" y="-14" width="68" height="28" rx="7" /><text y="4">odom · TF</text></g>
+                </g>
+                <circle r="4" class="flow__packet"><animateMotion dur="3.2s" repeatCount="indefinite" path="M40 40 H180 V100 H320 V160 H180 H40" /></circle>
+                <circle r="4" class="flow__packet"><animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M40 40 H180 V100 H320 V160 H180 H40" /></circle>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__cat mono">Navigation et SLAM</p>
+              <h3>Robot différentiel, de Gazebo au réel</h3>
+              <p>Un même modèle pour la simulation et le robot réel : interface <code>ros2_control</code> en C++, liaison série, firmware Arduino avec un PID par roue, odométrie et TF.</p>
+              <ul class="tags"><li>C++</li><li>ros2_control</li><li>Arduino</li><li>Gazebo</li></ul>
+              <div class="card__links"><a href="https://github.com/lacinasidibe114-sudo/Diff_robot_real" target="_blank" rel="noopener">Diff_robot_real <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="card card--feature" data-card>
+            <div class="card__visual"><canvas data-visual="arm" aria-hidden="true"></canvas><span class="card__badge mono">IK · CCD en direct</span></div>
+            <div class="card__body">
+              <p class="card__cat mono">Manipulation</p>
+              <h3>Bras 6 axes et buste humanoïde</h3>
+              <p>Modélisation URDF/Xacro, configuration MoveIt 2 (bras 6 axes avec pince, buste à 13 articulations et deux groupes de planification), contrôleur de trajectoire et simulation Gazebo.</p>
+              <ul class="tags"><li>MoveIt 2</li><li>URDF/Xacro</li><li>ros2_control</li></ul>
+              <div class="card__links"><a href="https://github.com/lacinasidibe114-sudo/Arm_manipulator-" target="_blank" rel="noopener">Arm_manipulator- <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="card card--feature" data-card>
+            <div class="card__visual"><canvas data-visual="quadruped" aria-hidden="true"></canvas><span class="card__badge mono">PPO · trot</span></div>
+            <div class="card__body">
+              <p class="card__cat mono">Simulation et RL</p>
+              <h3>Locomotion du Unitree Go2</h3>
+              <p>Politique de marche entraînée par PPO dans Isaac Lab, sur sol plat puis terrain accidenté avec curriculum. Récompenses réglées pour suivre la consigne de vitesse en limitant l'effort.</p>
+              <ul class="tags"><li>Isaac Lab</li><li>PPO</li><li>PyTorch</li></ul>
+              <div class="card__links"><a href="https://github.com/lacinasidibe114-sudo/my_robot" target="_blank" rel="noopener">my_robot <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="card card--feature bento__full" data-card>
+            <div class="card__visual"><canvas data-visual="hospital" aria-hidden="true"></canvas><span class="card__badge mono" data-hosp-label>→ Réception</span></div>
+            <div class="card__body">
+              <p class="card__cat mono">Robots de service · projet d'équipe</p>
+              <h3>HospiBot</h3>
+              <p>Robot de guidage dans un hôpital simulé de 24 × 24 m avec 8 services : SLAM, Nav2 et pilotage par interface web et application mobile, puis portage dans Unity. Projet à quatre, où je prenais en charge le développement robotique.</p>
+              <ul class="tags"><li>Nav2</li><li>SLAM</li><li>Flask</li><li>Unity</li></ul>
+              <div class="card__links">
+                <a href="https://github.com/lacinasidibe114-sudo/hospibot" target="_blank" rel="noopener">hospibot <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/lacinasidibe114-sudo/unity_ros2_ws" target="_blank" rel="noopener">unity_ros2_ws <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOLKIT ros2_control ============ -->
+    <section class="section section--alt" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>04 · Matériel</p>
+          <h2 class="section__title" id="toolkit-title" data-split>Une boîte à outils <em>ros2_control.</em></h2>
+          <p class="section__sub" data-reveal>Cinq packages construits sur la même architecture : une interface C++ <code>hardware_interface</code>, une liaison série à 115 200 bauds et un firmware Arduino. Chaque nouveau capteur ou actionneur réutilise le même squelette.</p>
+        </header>
+        <div class="toolkit" data-reveal>
+          <svg class="toolkit__svg" viewBox="0 0 1120 300" aria-hidden="true" data-toolkit>
+            <path class="tk__link" d="M210 150 H260 M480 150 H530 M690 150 H740" />
+            <path class="tk__link" d="M870 150 C900 150 900 30 930 30 M870 150 C900 150 900 90 930 90 M870 150 H930 M870 150 C900 150 900 210 930 210 M870 150 C900 150 900 270 930 270" />
+            <circle r="5" class="tk__packet"><animateMotion dur="2.4s" repeatCount="indefinite" path="M210 150 H740" /></circle>
+            <circle r="5" class="tk__packet tk__packet--back"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M740 150 H210" /></circle>
+            <g class="tk__lane">
+              <rect x="10" y="114" width="200" height="72" rx="12" class="tk__box tk__box--ros" />
+              <text x="110" y="145" class="tk__t">Contrôleurs ROS 2</text>
+              <text x="110" y="167" class="tk__s mono">diff_drive · trajectory</text>
+              <rect x="260" y="114" width="220" height="72" rx="12" class="tk__box tk__box--hl" />
+              <text x="370" y="145" class="tk__t">hardware_interface</text>
+              <text x="370" y="167" class="tk__s mono">C++ · read() / write()</text>
+              <rect x="530" y="114" width="160" height="72" rx="12" class="tk__box" />
+              <text x="610" y="145" class="tk__t">USB série</text>
+              <text x="610" y="167" class="tk__s mono">115 200 bauds</text>
+              <rect x="740" y="114" width="130" height="72" rx="12" class="tk__box" />
+              <text x="805" y="145" class="tk__t">Arduino</text>
+              <text x="805" y="167" class="tk__s mono">firmware</text>
+            </g>
+            <g class="tk__devices mono">
+              <text x="940" y="30">JGA25 + encodeur</text>
+              <text x="940" y="90">servos pan/tilt</text>
+              <text x="940" y="150">MPU6050</text>
+              <text x="940" y="210">INA226</text>
+              <text x="940" y="270">PCA9685 · N servos</text>
+            </g>
+          </svg>
+          <ol class="tk-flow">
+            <li><b>Contrôleurs ROS 2</b><span>diff_drive · trajectory · broadcasters</span></li>
+            <li><b>hardware_interface</b><span>C++ · read() / write()</span></li>
+            <li><b>USB série</b><span>115 200 bauds</span></li>
+            <li><b>Arduino</b><span>moteurs, servos, IMU, capteur de courant</span></li>
+          </ol>
+        </div>
+        <div class="tk-cards">
+          <a class="tk-card" href="https://github.com/lacinasidibe114-sudo/jga25_hardware" target="_blank" rel="noopener" data-reveal><b class="mono">jga25_hardware</b><span>Moteur CC JGA25-370 à encodeur, pont en H L298N, boucle de vitesse PID</span></a>
+          <a class="tk-card" href="https://github.com/lacinasidibe114-sudo/servo_moteur" target="_blank" rel="noopener" data-reveal><b class="mono">servo_moteur</b><span>Tête Pan/Tilt à deux servomoteurs, filtrage anti-gigue PC et Arduino</span></a>
+          <a class="tk-card" href="https://github.com/lacinasidibe114-sudo/mpu6050_hardware" target="_blank" rel="noopener" data-reveal><b class="mono">mpu6050_hardware</b><span>IMU exposée en <code>sensor_msgs/Imu</code> via <code>imu_sensor_broadcaster</code></span></a>
+          <a class="tk-card" href="https://github.com/lacinasidibe114-sudo/battery_hardware" target="_blank" rel="noopener" data-reveal><b class="mono">battery_hardware</b><span>Tension, courant et puissance INA226 publiés en <code>BatteryState</code> avec alertes</span></a>
+          <a class="tk-card" href="https://github.com/lacinasidibe114-sudo/pca_servo_hardware" target="_blank" rel="noopener" data-reveal><b class="mono">pca_servo_hardware</b><span>N servomoteurs sur PCA9685, nombre défini dans l'URDF, compatible MoveIt 2</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOUS LES DÉPÔTS ============ -->
+    <section class="section" id="depots" aria-labelledby="depots-title">
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="kicker mono" data-reveal>05 · Tous les dépôts</p>
+            <h2 class="section__title" id="depots-title" data-split>Le laboratoire <em>complet.</em></h2>
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="metric-card"><strong>ROS 2</strong><span>Architecture typée</span></div><div class="metric-card"><strong>Nav2</strong><span>Navigation autonome</span></div><div class="metric-card"><strong>0</strong><span>Collision visée</span></div><div class="metric-card"><strong>3 → 1</strong><span>Percevoir · décider · agir</span></div>
+          <div class="filters" role="toolbar" aria-label="Filtrer les projets par domaine" data-filters data-reveal></div>
+        </header>
+        <div class="repos" data-repos aria-live="polite"></div>
+        <noscript><p><a href="https://github.com/lacinasidibe114-sudo?tab=repositories">Voir tous les dépôts sur GitHub</a></p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="section section--alt" id="parcours" aria-labelledby="parcours-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>06 · Parcours</p>
+          <h2 class="section__title" id="parcours-title" data-split>D'Abidjan à Fès, <em>par l'électronique.</em></h2>
+        </header>
+        <ol class="timeline" data-timeline>
+          <li class="tl" data-reveal>
+            <p class="tl__date mono">2026 · 2027</p>
+            <h3>Dernière année du cycle ingénieur Robotique &amp; IA</h3>
+            <p class="tl__org">Université Euro-Méditerranéenne de Fès</p>
+            <p>Autonomie mobile, perception, apprentissage automatique et systèmes embarqués. Projet de fin d'études prévu en 2027.</p>
+          </li>
+          <li class="tl tl--key" data-reveal>
+            <p class="tl__date mono">Juin à août 2026</p>
+            <h3>Stage de recherche : PSO et contrôleur flou</h3>
+            <p class="tl__org">Laboratoire de Mathématiques, UEMF</p>
+            <p>Simulateur Python réaliste, moteur de Mamdani vectorisé, protocole reproductible avec baselines et ablations. Coût de poursuite réduit de 91,7 %, collisions éliminées.</p>
+          </li>
+          <li class="tl" data-reveal>
+            <p class="tl__date mono">Juillet à septembre 2026</p>
+            <h3>Certifications « Self Driving and ROS 2 »</h3>
+            <p class="tl__org">Udemy · Antonio Brandi · 82,5 h</p>
+            <p>Odométrie et contrôle, cartographie et localisation, planification et navigation.</p>
+          </li>
+          <li class="tl" data-reveal>
+            <p class="tl__date mono">Juillet à août 2025</p>
+            <h3>Stage en robotique mobile</h3>
+            <p class="tl__org">CleanFXe, Fès</p>
+            <p>Robotique mobile et machines de nettoyage autonomes au sein d'une startup : systèmes embarqués, automatisme, tests et intégration.</p>
+          </li>
+          <li class="tl" data-reveal>
+            <p class="tl__date mono">2022 · 2024</p>
+            <h3>Classe préparatoire intégrée</h3>
+            <p class="tl__org">École Supérieure de l'Information, Télécommunication, Management et Génie Civil, Maroc</p>
+          </li>
+          <li class="tl" data-reveal>
+            <p class="tl__date mono">2022</p>
+            <h3>Baccalauréat technique F2, électronique</h3>
+            <p class="tl__org">Lycée technique d'Abidjan, Côte d'Ivoire</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============ -->
+    <section class="section" id="competences" aria-labelledby="competences-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>07 · Compétences</p>
+          <h2 class="section__title" id="competences-title" data-split>La boîte à outils <em>au complet.</em></h2>
+        </header>
+        <div class="skills">
+          <div class="skill" data-reveal data-card>
+            <h3><span class="skill__ico" aria-hidden="true">⌖</span>Robotique autonome</h3>
+            <ul class="tags"><li>ROS 2 Humble · Jazzy</li><li>Nav2</li><li>SLAM Toolbox</li><li>AMCL</li><li>RTAB-Map</li><li>robot_localization</li><li>MoveIt 2</li><li>TF2</li><li>Behavior Trees</li><li>rosbag · RViz</li></ul>
+          </div>
+          <div class="skill" data-reveal data-card>
+            <h3><span class="skill__ico" aria-hidden="true">◉</span>Perception et IA</h3>
+            <ul class="tags"><li>YOLO · YOLOv8-pose</li><li>MediaPipe</li><li>Depth Anything V2</li><li>CLIP</li><li>ByteTrack · DeepSORT</li><li>OpenCV</li><li>Fusion LiDAR · IMU · caméra</li><li>LLM · VLM · STT · TTS</li></ul>
+          </div>
+          <div class="skill" data-reveal data-card>
+            <h3><span class="skill__ico" aria-hidden="true">∿</span>Commande et optimisation</h3>
+            <ul class="tags"><li>Logique floue Mamdani</li><li>PSO</li><li>PID</li><li>Filtre de Kalman étendu</li><li>A* · Dijkstra</li><li>Cinématique directe et inverse</li><li>PPO (RL)</li></ul>
+          </div>
+          <div class="skill" data-reveal data-card>
+            <h3><span class="skill__ico" aria-hidden="true">▣</span>Simulation</h3>
+            <ul class="tags"><li>Gazebo Fortress · Harmonic</li><li>Isaac Sim</li><li>Isaac Lab</li><li>Unity</li><li>Webots</li><li>URDF · Xacro</li><li>PX4 SITL</li></ul>
+          </div>
+          <div class="skill" data-reveal data-card>
+            <h3><span class="skill__ico" aria-hidden="true">⌁</span>Matériel et embarqué</h3>
+            <ul class="tags"><li>ros2_control</li><li>Arduino</li><li>Raspberry Pi</li><li>Encodeurs · moteurs CC</li><li>Servomoteurs · PCA9685</li><li>MPU6050 · INA226</li><li>UART · I2C</li><li>FPGA · VHDL</li></ul>
+          </div>
+          <div class="skill" data-reveal data-card>
+            <h3><span class="skill__ico" aria-hidden="true">{ }</span>Programmation et outils</h3>
+            <ul class="tags"><li>C++</li><li>Python</li><li>C</li><li>MATLAB · Simulink</li><li>Linux</li><li>Docker</li><li>Git</li><li>Flask</li></ul>
           </div>
         </div>
-        <div class="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Niveaux d'explication"><button class="tab-button active" data-tab="recruteur">Vue recruteur</button><button class="tab-button" data-tab="ingenieur">Vue ingénieur</button><button class="tab-button" data-tab="chercheur">Vue chercheur</button></div>
-        <div class="tab-panel mt-4 max-w-3xl text-slate-400" data-panel="recruteur">Un système démontrable, mesuré et orienté sécurité : je transforme une idée multimodale en boucle perception → décision → action testable.</div>
-        <div class="tab-panel mt-4 hidden max-w-3xl text-slate-400" data-panel="ingenieur">ROS 2, Nav2, TF2, LiDAR, RGB-D, STT/TTS, LLM/VLM, YOLO, catalogue d'actions typées, garde-fous et scénarios de dégradation capteur.</div>
-        <div class="tab-panel mt-4 hidden max-w-3xl text-slate-400" data-panel="chercheur">Protocole reproductible, baselines, ablations, seeds fixes, latence STT → décision → action, taux de réussite, interventions et refus corrects.</div>
-      </section>
 
-      <section id="recherche" class="section-shell border-t border-white/5">
-        <div class="section-kicker">03 / Expérience de recherche</div>
-        <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr]"><div><h2 class="section-title">Optimiser<br /><span class="text-gradient">sans deviner.</span></h2><p class="mt-5 leading-relaxed text-slate-400">PSO + contrôleur flou Mamdani pour la poursuite de personne, avec simulation réaliste, six scénarios et validation indépendante.</p><div class="mt-7 flex flex-wrap gap-2"><a class="button-secondary" href="assets/rapport-pso.pdf">Rapport PDF <span>↗</span></a><a class="button-secondary" href="https://github.com/lacinasidibe114-sudo/lacina-portfolio" target="_blank" rel="noreferrer">Dépôt GitHub <span>↗</span></a></div></div>
-          <div class="research-result"><div class="result-row"><span>Coût de poursuite</span><strong>17,92 <b>→</b> 1,49 <em>−91,7 %</em></strong></div><div class="result-row"><span>Perte de cible</span><strong>26–90 % <b>→</b> 0 %</strong></div><div class="result-row"><span>Collisions</span><strong>Éliminées <em>6 / 6 scénarios</em></strong></div><div class="result-row"><span>Validation</span><strong>+95,4 % <em>sans surapprentissage</em></strong></div></div>
+        <div class="certs">
+          <a class="cert" href="assets/certificats/odometry-control.pdf" target="_blank" rel="noopener" data-reveal>
+            <span class="cert__n mono">29 h · juillet 2026</span><h3>Odometry &amp; Control</h3><span class="cert__go" aria-hidden="true">↗</span>
+          </a>
+          <a class="cert" href="assets/certificats/map-localization.pdf" target="_blank" rel="noopener" data-reveal>
+            <span class="cert__n mono">25 h · septembre 2026</span><h3>Map &amp; Localization</h3><span class="cert__go" aria-hidden="true">↗</span>
+          </a>
+          <a class="cert" href="assets/certificats/plan-navigation.pdf" target="_blank" rel="noopener" data-reveal>
+            <span class="cert__n mono">28,5 h · septembre 2026</span><h3>Plan &amp; Navigation</h3><span class="cert__go" aria-hidden="true">↗</span>
+          </a>
         </div>
-      </section>
+        <p class="certs__src mono" data-reveal>Self Driving and ROS 2, Learn by Doing! · Antonio Brandi · Udemy</p>
+      </div>
+    </section>
 
-      <section id="projets" class="section-shell border-t border-white/5"><div class="section-kicker">04 / Laboratoire de projets</div><h2 class="section-title mb-10">Construire. Mesurer.<br /><span class="text-gradient">Itérer.</span></h2><div id="project-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div></section>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <p class="kicker mono" data-reveal>08 · Contact</p>
+        <h2 class="contact__title" id="contact-title" data-split>Construisons la prochaine <em>boucle autonome.</em></h2>
+        <p class="contact__lead" data-reveal>Vous encadrez un PFE en robotique mobile, perception ou robotique multimodale pour 2027 ? Écrivez-moi, je réponds rapidement.</p>
+        <div class="contact__actions" data-reveal>
+          <a class="btn btn--accent btn--lg" href="mailto:lacinasidibe114@gmail.com" data-magnetic>lacinasidibe114@gmail.com</a>
+          <button class="btn btn--ghost btn--lg" type="button" data-copy="lacinasidibe114@gmail.com">Copier l'adresse</button>
+        </div>
+        <ul class="contact__links mono" data-reveal>
+          <li><a href="https://github.com/lacinasidibe114-sudo" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li>Fès, Maroc</li>
+          <li>Français natif · anglais technique</li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-      <section class="section-shell border-t border-white/5"><div class="section-kicker">05 / Certifications</div><div class="grid gap-4 md:grid-cols-3"><a class="certificate-card" href="cerficat_slam.pdf"><span>↗</span><small>Udemy · 01</small><h3>Odometry & Control</h3><p>Fondamentaux du contrôle et de l'odométrie robotique.</p></a><a class="certificate-card" href="navigation_and_plan.pdf"><span>↗</span><small>Udemy · 02</small><h3>Map & Localization</h3><p>Cartographie, localisation et estimation de pose.</p></a><a class="certificate-card" href="certificat.pdf"><span>↗</span><small>Udemy · 03</small><h3>Plan & Navigation</h3><p>Planification de trajectoires et navigation autonome.</p></a></div></section>
-    </main>
+  <footer class="footer">
+    <div class="container footer__inner mono">
+      <span>© 2026 Lacina Sidibé</span>
+      <span>Site statique · HTML, CSS et JavaScript · animations GSAP</span>
+      <a href="#accueil">Haut de page ↑</a>
+    </div>
+  </footer>
 
-    <footer id="contact" class="border-t border-white/10"><div class="mx-auto grid max-w-6xl gap-8 px-6 py-14 md:grid-cols-[1fr_auto]"><div><p class="section-kicker">06 / Contact</p><h2 class="mt-3 text-3xl font-bold text-white">Construisons la prochaine<br /><span class="text-gradient">boucle autonome.</span></h2><a class="mt-6 inline-block text-cyan hover:underline" href="mailto:lacinasidibe114@gmail.com">lacinasidibe114@gmail.com</a></div><div class="flex flex-col gap-3 text-sm text-slate-400 md:items-end"><a class="hover:text-cyan" href="https://github.com/lacinasidibe114-sudo/lacina-portfolio" target="_blank" rel="noreferrer">GitHub ↗</a><span>Fès, Maroc</span><span class="mt-3 font-mono text-cyan">Ouvert aux opportunités PFE 2027</span></div></div><div class="mx-auto max-w-6xl border-t border-white/5 px-6 py-5 font-mono text-[10px] text-slate-600">© 2026 Lacina Sidibe · Robotique autonome & IA</div></footer>
-    <script type="module" src="script.js"></script>
-  </body>
+  <div class="toast mono" role="status" data-toast hidden>Adresse copiée</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
 </html>

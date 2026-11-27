@@ -1,25 +1,84 @@
-# Portfolio — Lacina Sidibe
+<div align="center">
 
-Portfolio statique, responsive et optimisé pour GitHub Pages. Il utilise Tailwind CSS via CDN, une feuille CSS dédiée et [Motion](https://motion.dev/) (la version web de Framer Motion) pour les apparitions au scroll. Aucun build Node.js n'est requis.
+<img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:070A10,55:0B2A33,100:0FB5A0&text=Portfolio&fontColor=E8F3F1&fontSize=50&fontAlignY=36&desc=Lacina%20Sidib%C3%A9%20%C2%B7%20Robotique%20%26%20IA&descAlignY=57&descSize=18&animation=fadeIn" alt="Portfolio de Lacina Sidibé" width="100%" />
 
-## Mise en ligne
+<p>
+  <a href="https://lacinasidibe114-sudo.github.io/lacina-portfolio/"><img src="https://img.shields.io/badge/Voir_le_site-en_ligne-0FB5A0?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Voir le site" /></a>
+</p>
 
-1. Créer ou utiliser un dépôt GitHub et pousser ce dossier sur la branche `main`.
-2. Dans **Settings → Pages**, sélectionner **GitHub Actions** comme source.
-3. Le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publie automatiquement le contenu à chaque push sur `main`.
+<p>
+  <img src="https://img.shields.io/badge/HTML-CSS-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML et CSS" />
+  <img src="https://img.shields.io/badge/JavaScript-modules_ES-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/GSAP-ScrollTrigger_%C2%B7_Flip-88CE02?style=flat-square&logo=greensock&logoColor=black" alt="GSAP" />
+  <img src="https://img.shields.io/badge/GitHub_Pages-d%C3%A9ploiement_auto-222222?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" />
+</p>
 
-## Personnaliser le portfolio
+</div>
 
-- Le portfolio est volontairement utilisable sans photo, capture d'écran ni vidéo. La section projet phare utilise une visualisation CSS de l'architecture ROS 2 ; les médias pourront être ajoutés plus tard sans refaire la mise en page.
-- Ajouter le CV sous `assets/cv-lacina-sidibe.pdf`. Le bouton de téléchargement est déjà câblé.
-- Ajouter le rapport sous `assets/rapport-pso.pdf` ou modifier son lien dans `index.html`.
-- Les cartes de projets et leurs technologies sont dans le tableau `projects` de [`script.js`](script.js).
-- Le lien GitHub principal est déjà configuré vers `lacinasidibe114-sudo/lacina-portfolio`. Ajouter les dépôts individuels lorsque leurs URLs seront prêtes.
+<a href="https://lacinasidibe114-sudo.github.io/lacina-portfolio/"><img src="assets/img/og.jpg" alt="Aperçu du portfolio : simulation SLAM en direct dans l'en-tête" width="100%" /></a>
 
-## Ajouter un projet détaillé
+## Le site
 
-Dupliquer [`projects/project-template.html`](projects/project-template.html), renseigner le titre, la stack, les métriques et les liens, puis ajouter le lien vers cette page depuis une carte dans `script.js`.
+Portfolio statique d'un élève-ingénieur en robotique, sans étape de compilation. Il présente le profil, l'expérience de recherche, les projets phares, la boîte à outils `ros2_control`, les 18 dépôts filtrables, le parcours, les compétences et les certifications.
 
-## Données utilisées
+Les visuels ne sont pas des vidéos : **chaque animation exécute réellement l'algorithme qu'elle illustre**.
 
-Les résultats PSO, les technologies et le parcours affichés proviennent du CV `main.tex` présent dans ce dépôt. Les mesures encore en cours de benchmark ne sont pas présentées comme des résultats afin de préserver la crédibilité du portfolio.
+| Section | Ce qui tourne dans le navigateur |
+|---|---|
+| En-tête | Simulation SLAM : lancer de 240 rayons LiDAR, grille d'occupation à 10 cm construite en direct, arrêt de sécurité à zones. La souris joue le rôle d'une personne détectée par le LiDAR. |
+| Perception humaine | Squelette, boîte englobante et ratio largeur/hauteur : la méthode 1 de détection de chute (seuil 0,9) |
+| Capture the Flag | Recherche A* pas à pas sur une grille aléatoire (8-connexité, octile), puis suivi du chemin |
+| Manipulation | Cinématique inverse CCD d'un bras à 3 segments, qui suit la souris |
+| Locomotion Go2 | Allure de trot (paires diagonales) avec cinématique inverse des pattes |
+| HospiBot | Navigation entre les 8 services de l'hôpital simulé sur le réseau de couloirs |
+| Recherche | Partitions floues qui se déforment du réglage manuel (valeurs réelles du contrôleur) vers une partition de Ruspini |
+
+## Choix techniques
+
+- **Aucune dépendance de build** : HTML, CSS et modules JavaScript natifs. Les bibliothèques viennent de CDN avec des versions figées (GSAP 3.12.5, Lenis 1.1.13).
+- **Animations** : GSAP ScrollTrigger pour les apparitions au défilement, Flip pour le filtrage des dépôts, Lenis pour le défilement fluide, Canvas 2D pour les simulations.
+- **Performance** : chaque canvas ne s'anime que lorsqu'il est visible (`IntersectionObserver`), s'arrête quand l'onglet est caché et limite la densité de pixels à 2.
+- **Accessibilité** : respect de `prefers-reduced-motion` (contenu complet et visuels figés), navigation au clavier, lien d'évitement, titres découpés lisibles par les lecteurs d'écran.
+- **Repli** : si les CDN ne répondent pas, tout le contenu reste visible sans animation.
+
+## Structure
+
+```text
+lacina-portfolio/
+├── index.html
+├── assets/
+│   ├── css/main.css
+│   ├── js/
+│   │   ├── main.js        # défilement, révélations, compteurs, filtres, navigation
+│   │   ├── slam.js        # simulation SLAM de l'en-tête
+│   │   ├── visuals.js     # visuels des projets phares
+│   │   └── data.js        # liste des dépôts affichés
+│   ├── img/               # favicon et image d'aperçu
+│   └── certificats/       # attestations de formation (PDF)
+└── .github/workflows/deploy.yml
+```
+
+## Modifier le contenu
+
+- **Ajouter un dépôt** : ajouter un objet dans `REPOS` de [`assets/js/data.js`](assets/js/data.js) (`slug`, `cat`, `title`, `desc`, `tags`, `status` facultatif).
+- **Textes, parcours, compétences** : directement dans [`index.html`](index.html).
+- **Couleurs et typographie** : variables CSS en tête de [`assets/css/main.css`](assets/css/main.css).
+
+## Lancer en local
+
+```bash
+python3 -m http.server 8000
+# puis ouvrir http://localhost:8000
+```
+
+Un serveur HTTP est nécessaire : les modules JavaScript ne se chargent pas depuis `file://`.
+
+## Déploiement
+
+Chaque push sur `main` déclenche [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), qui publie le site sur GitHub Pages (source : *GitHub Actions* dans **Settings → Pages**).
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=110&color=0:0FB5A0,45:0B2A33,100:070A10" width="100%" alt="" />
+
+</div>
