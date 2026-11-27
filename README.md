@@ -19,12 +19,13 @@
 
 ## Le site
 
-Portfolio statique d'un élève-ingénieur en robotique, sans étape de compilation. Il présente le profil, l'expérience de recherche, les projets phares, la boîte à outils `ros2_control`, les 18 dépôts filtrables, le parcours, les compétences et les certifications.
+Portfolio statique d'un élève-ingénieur en robotique, sans étape de compilation. Il présente le projet phare (système robotique multimodal), le profil, l'expérience de recherche, les projets phares, la boîte à outils `ros2_control`, les 18 dépôts filtrables, le parcours, les compétences et les certifications.
 
 Les visuels ne sont pas des vidéos : **chaque animation exécute réellement l'algorithme qu'elle illustre**.
 
 | Section | Ce qui tourne dans le navigateur |
 |---|---|
+| Projet phare | Démo du système multimodal : une phrase en langage naturel traverse voix → LLM → vision → sûreté → ROS 2, puis une tête, un bras, un véhicule ou un humanoïde exécute la commande |
 | En-tête | Simulation SLAM : lancer de 240 rayons LiDAR, grille d'occupation à 10 cm construite en direct, arrêt de sécurité à zones. La souris joue le rôle d'une personne détectée par le LiDAR. |
 | Perception humaine | Squelette, boîte englobante et ratio largeur/hauteur : la méthode 1 de détection de chute (seuil 0,9) |
 | Capture the Flag | Recherche A* pas à pas sur une grille aléatoire (8-connexité, octile), puis suivi du chemin |

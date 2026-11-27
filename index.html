@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Lacina Sidibé · Robotique & IA</title>
-  <meta name="description" content="Portfolio de Lacina Sidibé, élève-ingénieur en dernière année Robotique & IA : navigation autonome ROS 2, perception humaine, ros2_control, simulation vers robot réel. En recherche d'un PFE 2027." />
+  <meta name="description" content="Portfolio de Lacina Sidibé, élève-ingénieur en dernière année Robotique & IA : système robotique multimodal (langage, vision, action), navigation autonome ROS 2, apprentissage par renforcement. En recherche d'un PFE 2027." />
   <meta name="theme-color" content="#06090f" />
   <meta name="author" content="Lacina Sidibé" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Lacina Sidibé · Robotique & IA" />
-  <meta property="og:description" content="Navigation autonome, perception humaine, ros2_control et simulation vers robot réel. En recherche d'un PFE 2027." />
+  <meta property="og:description" content="Parler naturellement à n'importe quel robot : système multimodal ROS 2, navigation autonome, apprentissage par renforcement. En recherche d'un PFE 2027." />
   <meta property="og:url" content="https://lacinasidibe114-sudo.github.io/lacina-portfolio/" />
   <meta property="og:image" content="https://lacinasidibe114-sudo.github.io/lacina-portfolio/assets/img/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -35,6 +35,7 @@
         <span>Lacina Sidibé</span>
       </a>
       <nav class="nav__links" aria-label="Navigation principale">
+        <a href="#projet-phare" data-link>Projet phare</a>
         <a href="#profil" data-link>Profil</a>
         <a href="#recherche" data-link>Recherche</a>
         <a href="#projets" data-link>Projets</a>
@@ -47,6 +48,7 @@
       </button>
     </div>
     <div class="nav__mobile" id="menu-mobile" data-menu hidden>
+      <a href="#projet-phare">Projet phare</a>
       <a href="#profil">Profil</a>
       <a href="#recherche">Recherche</a>
       <a href="#projets">Projets</a>
@@ -69,20 +71,20 @@
           <span class="line"><span data-hero-line class="hero__title-accent">Sidibé<i>.</i></span></span>
         </h1>
         <p class="hero__lead" data-hero-item>
-          Élève-ingénieur en dernière année <strong>Robotique &amp; IA</strong>. Je construis des robots mobiles qui
-          perçoivent, décident et agissent, d'abord en simulation puis sur du vrai matériel.
+          Élève-ingénieur en dernière année <strong>Robotique &amp; IA</strong>. Je développe un système multimodal
+          pour parler naturellement à n'importe quel robot : il écoute, regarde, comprend et agit.
         </p>
         <p class="hero__rotator" data-hero-item>
           <span class="mono">Spécialité</span>
           <span class="rotator" data-rotator aria-live="polite">
+            <span>Robotique multimodale</span>
             <span>Navigation autonome ROS 2</span>
-            <span>Perception humaine</span>
-            <span>Interfaces ros2_control</span>
+            <span>Apprentissage par renforcement</span>
             <span>Simulation vers robot réel</span>
           </span>
         </p>
         <div class="hero__actions" data-hero-item>
-          <a class="btn btn--accent" href="#projets" data-magnetic>Voir les projets <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--accent" href="#projet-phare" data-magnetic>Découvrir le projet phare <span aria-hidden="true">↓</span></a>
           <a class="btn btn--ghost" href="https://github.com/lacinasidibe114-sudo" target="_blank" rel="noopener" data-magnetic>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
             GitHub
@@ -103,7 +105,7 @@
         <div class="hud__hint">Déplacez la souris : le LiDAR vous détecte.</div>
       </aside>
 
-      <a class="scroll-cue mono" href="#profil" aria-label="Faire défiler vers le profil"><span></span>défiler</a>
+      <a class="scroll-cue mono" href="#projet-phare" aria-label="Faire défiler vers le projet phare"><span></span>défiler</a>
     </section>
 
     <!-- ============ MARQUEE ============ -->
@@ -113,18 +115,163 @@
       </div>
     </div>
 
+    <!-- ============ PROJET PHARE ============ -->
+    <section class="section flagship" id="projet-phare" aria-labelledby="phare-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker mono" data-reveal>01 · Projet phare <span class="kicker__live">en cours</span></p>
+          <h2 class="section__title" id="phare-title" data-split>Parler à n'importe quel robot, <em>naturellement.</em></h2>
+          <p class="section__sub" data-reveal>Aujourd'hui, on pilote un robot avec du code, une manette ou des commandes figées. Je développe un système multimodal qui permet de lui parler comme à une personne : il écoute, regarde la scène, choisit lui-même la bonne action et l'exécute en toute sûreté. La même couche cognitive doit pouvoir s'adapter à une tête robotique, un bras, un véhicule autonome ou un humanoïde bipède.</p>
+        </header>
+
+        <div class="demo" data-demo data-reveal>
+          <div class="demo__tabs" role="tablist" aria-label="Choisir un robot">
+            <button class="demo__tab" role="tab" aria-selected="true" data-scenario="head"><b>Tête robotique</b><span>prototype</span></button>
+            <button class="demo__tab" role="tab" aria-selected="false" data-scenario="arm"><b>Bras robotique</b><span>prototype · MoveIt 2</span></button>
+            <button class="demo__tab" role="tab" aria-selected="false" data-scenario="vehicle"><b>Véhicule autonome</b><span>extension · Nav2</span></button>
+            <button class="demo__tab" role="tab" aria-selected="false" data-scenario="legged"><b>Humanoïde bipède</b><span>extension · RL</span></button>
+          </div>
+
+          <div class="demo__stage">
+            <div class="demo__robot">
+              <svg viewBox="0 0 360 240" data-robot aria-hidden="true">
+                <defs>
+                  <radialGradient id="cone-grad" cx="0" cy="0.5" r="1"><stop offset="0" stop-color="#35e0c0" stop-opacity=".35" /><stop offset="1" stop-color="#35e0c0" stop-opacity="0" /></radialGradient>
+                </defs>
+                <line class="rb__ground" x1="10" y1="226" x2="350" y2="226" />
+
+                <!-- tête robotique -->
+                <g class="rb" data-rb="head">
+                  <path class="rb__line" d="M100 226 Q180 176 260 226" />
+                  <rect class="rb__fill" x="166" y="162" width="28" height="30" rx="6" />
+                  <polygon class="rb__cone" points="232,112 352,58 352,176" fill="url(#cone-grad)" />
+                  <g class="rb__head">
+                    <rect class="rb__fill rb__line" x="118" y="68" width="124" height="98" rx="32" />
+                    <circle class="rb__dot" cx="180" cy="80" r="3.5" />
+                    <circle class="rb__eye" cx="155" cy="116" r="13" /><circle class="rb__eye" cx="205" cy="116" r="13" />
+                    <g class="rb__pupils"><circle class="rb__pupil" cx="155" cy="116" r="5" /><circle class="rb__pupil" cx="205" cy="116" r="5" /></g>
+                    <path class="rb__mouth" d="M162 146 Q180 154 198 146" />
+                  </g>
+                  <g class="rb__scene">
+                    <circle class="rb__obj" cx="306" cy="98" r="9" /><path class="rb__obj" d="M292 132 q14 -20 28 0 v22 h-28 Z" />
+                    <rect class="rb__obj" x="326" y="150" width="20" height="22" rx="3" />
+                    <rect class="rb__bbox" x="284" y="84" width="44" height="74" rx="3" />
+                    <text class="rb__label mono" x="284" y="78">personne</text>
+                  </g>
+                </g>
+
+                <!-- bras robotique -->
+                <g class="rb" data-rb="arm">
+                  <rect class="rb__fill rb__line" x="58" y="206" width="64" height="20" rx="5" />
+                  <g class="rb__target"><circle cx="224" cy="175" r="9" /><path d="M210 175h-6M238 175h6M224 161v-6M224 189v6" /></g>
+                  <g class="rb__j1">
+                    <line class="rb__link" x1="90" y1="200" x2="90" y2="120" />
+                    <g class="rb__j2">
+                      <line class="rb__link rb__link--b" x1="90" y1="120" x2="170" y2="120" />
+                      <g class="rb__j3">
+                        <path class="rb__grip" d="M170 120 l16 -8 M170 120 l16 8" />
+                      </g>
+                      <circle class="rb__joint" cx="90" cy="120" r="7" />
+                    </g>
+                    <circle class="rb__joint" cx="90" cy="200" r="8" />
+                  </g>
+                </g>
+
+                <!-- véhicule autonome -->
+                <g class="rb" data-rb="vehicle">
+                  <rect class="rb__room" x="20" y="20" width="320" height="200" rx="8" />
+                  <path class="rb__wall" d="M170 20 V95 M170 135 V220 M170 120 H260 M300 120 H340" />
+                  <rect class="rb__obst" x="70" y="70" width="46" height="28" rx="4" />
+                  <rect class="rb__obst" x="222" y="160" width="34" height="34" rx="4" />
+                  <text class="rb__label mono" x="34" y="40">salon</text>
+                  <text class="rb__label mono" x="282" y="40">cuisine</text>
+                  <polyline class="rb__path" data-path points="60,190 140,180 170,115 230,100 290,80 300,52" />
+                  <circle class="rb__goal" cx="300" cy="52" r="7" />
+                  <g class="rb__car"><rect x="-13" y="-9" width="26" height="18" rx="5" /><path d="M5 -5 L12 0 L5 5" /></g>
+                </g>
+
+                <!-- humanoïde bipède -->
+                <g class="rb" data-rb="legged">
+                  <g class="rb__door"><rect x="300" y="96" width="36" height="130" rx="3" /><circle cx="308" cy="164" r="2.5" /></g>
+                  <g class="rb__biped">
+                    <circle class="rb__fill rb__line" cx="0" cy="-118" r="14" />
+                    <rect class="rb__fill rb__line" x="-14" y="-100" width="28" height="44" rx="8" />
+                    <path class="rb__limb" data-limb="armL" />
+                    <path class="rb__limb" data-limb="armR" />
+                    <path class="rb__limb" data-limb="legL" />
+                    <path class="rb__limb rb__limb--near" data-limb="legR" />
+                  </g>
+                </g>
+              </svg>
+              <span class="demo__status mono" data-demo-status>prototype réel</span>
+            </div>
+
+            <div class="demo__console mono" data-console aria-live="polite"></div>
+          </div>
+
+          <ol class="pipeline mono" data-pipeline aria-label="Chaîne de traitement">
+            <li data-node="stt"><b>Voix → texte</b><span>STT · Moonshine</span></li>
+            <li data-node="llm"><b>Cerveau</b><span>LLM · Qwen2.5 3B</span></li>
+            <li data-node="vlm"><b>Vision</b><span>VLM · Qwen2.5-VL 3B</span></li>
+            <li data-node="safety"><b>Sûreté</b><span>validation</span></li>
+            <li data-node="ros"><b>Corps</b><span>outils typés · ROS 2</span></li>
+            <li data-node="tts"><b>Réponse</b><span>TTS · Piper</span></li>
+          </ol>
+          <p class="demo__note">Démonstration scénarisée : les appels d'outils reprennent le format du prototype. Les scénarios « véhicule » et « bipède » illustrent l'extension en cours de développement.</p>
+        </div>
+
+        <div class="flag-grid">
+          <article class="flag-col" data-reveal data-card>
+            <p class="flag-col__k mono">Ce qui tourne aujourd'hui</p>
+            <ul>
+              <li>Chaîne complète <strong>voix → LLM → vision → voix</strong> sur PC : le modèle décide seul quand regarder la scène.</li>
+              <li>Vision en <strong>JSON validé par schéma</strong>, converti en message ROS 2 typé (<code>SceneDescription</code>) : environ 1,2 à 2 s sur GPU, contre plus de 20 s sur CPU au départ.</li>
+              <li>Voix locale (Moonshine, Piper) avec un <strong>anti-écho à trois protections</strong> et un mot d'éveil optionnel.</li>
+              <li>Outils asynchrones qui ne bloquent jamais l'exécuteur ROS 2.</li>
+            </ul>
+          </article>
+          <article class="flag-col" data-reveal data-card>
+            <p class="flag-col__k mono">Mon rôle</p>
+            <ul>
+              <li>Conception et intégration de la chaîne <strong>ROS 2</strong> : nœuds voix, caméra et VLM, outils exposés au modèle.</li>
+              <li>Modèle URDF/Xacro de la tête et des bras, simulation Gazebo, bras pilotables via <strong>MoveIt 2</strong>.</li>
+              <li>Préparation du déploiement embarqué sur <strong>Jetson Orin Nano</strong> et tests sur le robot physique.</li>
+              <li>Projet mené en binôme : mon associé développe la mémoire sémantique et l'évaluation des prompts.</li>
+            </ul>
+          </article>
+          <article class="flag-col flag-col--next" data-reveal data-card>
+            <p class="flag-col__k mono">La suite : tout système autonome</p>
+            <ul>
+              <li>Un <strong>catalogue d'outils typés par plateforme</strong> : le même cerveau pilote une tête, un bras, un véhicule ou un humanoïde.</li>
+              <li><strong>Navigation autonome</strong> : « va dans la cuisine » devient un objectif Nav2.</li>
+              <li><strong>Compétences apprises par renforcement</strong> (marche bipède ou quadrupède) appelées par le langage.</li>
+              <li>Sûreté avant tout : le modèle propose, une couche indépendante valide avant chaque mouvement.</li>
+            </ul>
+          </article>
+        </div>
+
+        <ul class="principles mono" data-reveal>
+          <li>100 % local et hors ligne</li>
+          <li>Sorties structurées, messages ROS 2 typés</li>
+          <li>Le modèle propose, la sûreté décide</li>
+          <li>Moteur d'inférence interchangeable</li>
+        </ul>
+        <p class="flag-foot" data-reveal>Code privé · démonstration et détails techniques sur demande. <a href="#contact">Me contacter →</a></p>
+      </div>
+    </section>
+
     <!-- ============ PROFIL ============ -->
     <section class="section" id="profil" aria-labelledby="profil-title">
       <div class="container">
         <header class="section__head">
-          <p class="kicker mono" data-reveal>01 · Profil</p>
+          <p class="kicker mono" data-reveal>02 · Profil</p>
           <h2 class="section__title" id="profil-title" data-split>Du capteur au moteur, <em>sans boîte noire.</em></h2>
         </header>
         <div class="profil">
           <div class="profil__text">
             <p data-reveal>Je suis en dernière année du cycle ingénieur <strong>Robotique &amp; Intelligence Artificielle</strong> à l'Université Euro-Méditerranéenne de Fès. Mon terrain de jeu : les robots mobiles autonomes, de la perception jusqu'à la commande des moteurs.</p>
             <p data-reveal>J'aime comprendre chaque couche. J'écris le firmware Arduino et l'interface <code>ros2_control</code> en C++, je configure Nav2 puis je réimplémente A* pour savoir ce qu'il fait, je compare cinq méthodes de détection de chute avant d'en choisir une.</p>
-            <p data-reveal>Je cherche un <strong>PFE en 2027</strong> en laboratoire ou en R&amp;D, sur l'autonomie mobile, la perception robuste ou la robotique multimodale, où l'on mesure les résultats et où l'on analyse les échecs.</p>
+            <p data-reveal>Je cherche un <strong>PFE en 2027</strong> en laboratoire ou en R&amp;D sur la <strong>robotique multimodale</strong> (langage, vision, action), la <strong>navigation autonome</strong> ou l'<strong>apprentissage par renforcement</strong>, dans une équipe qui mesure ses résultats et analyse ses échecs.</p>
           </div>
           <div class="stats">
             <div class="stat" data-reveal><b data-count="18">0</b><span>projets robotiques publiés et documentés</span></div>
@@ -140,7 +287,7 @@
     <section class="section section--alt" id="recherche" aria-labelledby="recherche-title">
       <div class="container">
         <header class="section__head">
-          <p class="kicker mono" data-reveal>02 · Expérience de recherche</p>
+          <p class="kicker mono" data-reveal>03 · Expérience de recherche</p>
           <h2 class="section__title" id="recherche-title" data-split>Optimiser un contrôleur flou, <em>sans deviner.</em></h2>
         </header>
 
@@ -197,7 +344,7 @@
     <section class="section" id="projets" aria-labelledby="projets-title">
       <div class="container">
         <header class="section__head">
-          <p class="kicker mono" data-reveal>03 · Projets phares</p>
+          <p class="kicker mono" data-reveal>04 · Autres projets</p>
           <h2 class="section__title" id="projets-title" data-split>Construire, mesurer, <em>itérer.</em></h2>
           <p class="section__sub" data-reveal>Chaque visuel ci-dessous tourne en direct dans votre navigateur : les algorithmes sont réellement exécutés.</p>
         </header>
@@ -298,7 +445,7 @@
     <section class="section section--alt" id="toolkit" aria-labelledby="toolkit-title">
       <div class="container">
         <header class="section__head">
-          <p class="kicker mono" data-reveal>04 · Matériel</p>
+          <p class="kicker mono" data-reveal>05 · Matériel</p>
           <h2 class="section__title" id="toolkit-title" data-split>Une boîte à outils <em>ros2_control.</em></h2>
           <p class="section__sub" data-reveal>Cinq packages construits sur la même architecture : une interface C++ <code>hardware_interface</code>, une liaison série à 115 200 bauds et un firmware Arduino. Chaque nouveau capteur ou actionneur réutilise le même squelette.</p>
         </header>
@@ -352,7 +499,7 @@
       <div class="container">
         <header class="section__head section__head--row">
           <div>
-            <p class="kicker mono" data-reveal>05 · Tous les dépôts</p>
+            <p class="kicker mono" data-reveal>06 · Tous les dépôts</p>
             <h2 class="section__title" id="depots-title" data-split>Le laboratoire <em>complet.</em></h2>
           </div>
           <div class="filters" role="toolbar" aria-label="Filtrer les projets par domaine" data-filters data-reveal></div>
@@ -366,7 +513,7 @@
     <section class="section section--alt" id="parcours" aria-labelledby="parcours-title">
       <div class="container">
         <header class="section__head">
-          <p class="kicker mono" data-reveal>06 · Parcours</p>
+          <p class="kicker mono" data-reveal>07 · Parcours</p>
           <h2 class="section__title" id="parcours-title" data-split>D'Abidjan à Fès, <em>par l'électronique.</em></h2>
         </header>
         <ol class="timeline" data-timeline>
@@ -375,6 +522,12 @@
             <h3>Dernière année du cycle ingénieur Robotique &amp; IA</h3>
             <p class="tl__org">Université Euro-Méditerranéenne de Fès</p>
             <p>Autonomie mobile, perception, apprentissage automatique et systèmes embarqués. Projet de fin d'études prévu en 2027.</p>
+          </li>
+          <li class="tl tl--key" data-reveal>
+            <p class="tl__date mono">2026 · en cours</p>
+            <h3>Système robotique multimodal</h3>
+            <p class="tl__org">Projet en binôme · intégration ROS 2, voix, vision et outils du robot</p>
+            <p>Robot conversationnel qui écoute, regarde et agit, avec des modèles locaux. Objectif : une interface en langage naturel adaptable à tout système autonome.</p>
           </li>
           <li class="tl tl--key" data-reveal>
             <p class="tl__date mono">Juin à août 2026</p>
@@ -412,7 +565,7 @@
     <section class="section" id="competences" aria-labelledby="competences-title">
       <div class="container">
         <header class="section__head">
-          <p class="kicker mono" data-reveal>07 · Compétences</p>
+          <p class="kicker mono" data-reveal>08 · Compétences</p>
           <h2 class="section__title" id="competences-title" data-split>La boîte à outils <em>au complet.</em></h2>
         </header>
         <div class="skills">
@@ -460,7 +613,7 @@
     <!-- ============ CONTACT ============ -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
-        <p class="kicker mono" data-reveal>08 · Contact</p>
+        <p class="kicker mono" data-reveal>09 · Contact</p>
         <h2 class="contact__title" id="contact-title" data-split>Construisons la prochaine <em>boucle autonome.</em></h2>
         <p class="contact__lead" data-reveal>Vous encadrez un PFE en robotique mobile, perception ou robotique multimodale pour 2027 ? Écrivez-moi, je réponds rapidement.</p>
         <div class="contact__actions" data-reveal>

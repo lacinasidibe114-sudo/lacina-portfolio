@@ -1,6 +1,7 @@
 import { CATEGORIES, SHORT, REPOS, GITHUB } from "./data.js";
 import { initSlam } from "./slam.js";
 import { initVisuals } from "./visuals.js";
+import { initFlagship } from "./flagship.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -332,6 +333,7 @@ initSlam($("[data-slam]"), {
   pose: $("[data-hud-pose]"), map: $("[data-hud-map]"), safety: $("[data-hud-safety]"), title: $(".hud__title"),
 });
 initVisuals();
+initFlagship();
 
 if (hasGsap) {
   gsap.registerPlugin(ScrollTrigger);
