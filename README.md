@@ -19,7 +19,7 @@
 
 ## Le site
 
-Portfolio statique d'un élève-ingénieur en robotique, sans étape de compilation. Il présente le projet phare (système robotique multimodal), le profil, l'expérience de recherche, les projets phares, la boîte à outils `ros2_control`, les 18 dépôts filtrables, le parcours, les compétences et les certifications.
+Portfolio statique d'un étudiant ingénieur en robotique, sans étape de compilation. Il présente le projet phare (système robotique multimodal), le profil, l'expérience de recherche, les projets phares, la boîte à outils `ros2_control`, les 18 dépôts filtrables, le parcours, les compétences et les certifications.
 
 Les visuels ne sont pas des vidéos : **chaque animation exécute réellement l'algorithme qu'elle illustre**.
 
