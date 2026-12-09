@@ -334,6 +334,29 @@ initSlam($("[data-slam]"), {
 });
 initVisuals();
 initFlagship();
+cardVideos();
+
+/* Vidéos des cartes : muettes, en boucle, lues seulement quand elles sont visibles. Si le visiteur demande moins
+   d'animations, rien ne démarre seul : les commandes de lecture s'affichent. Le badge suit la partie montrée. */
+function cardVideos() {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$("video[data-video]").forEach((video) => {
+    const label = video.parentElement.querySelector("[data-video-label]");
+    const chapters = JSON.parse(video.dataset.chapters || "[]");
+    if (label && chapters.length) {
+      video.addEventListener("timeupdate", () => {
+        let current = chapters[0][1];
+        for (const [t, text] of chapters) if (video.currentTime >= t) current = text;
+        if (label.textContent !== current) label.textContent = current;
+      });
+    }
+    if (still) { video.controls = true; return; }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.25 }).observe(video);
+  });
+}
 
 if (hasGsap) {
   gsap.registerPlugin(ScrollTrigger);

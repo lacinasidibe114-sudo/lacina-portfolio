@@ -414,12 +414,20 @@
           </article>
 
           <article class="card card--feature" data-card>
-            <div class="card__visual"><canvas data-visual="quadruped" aria-hidden="true"></canvas><span class="card__badge mono">PPO · trot</span></div>
+            <div class="card__visual">
+              <video data-video muted loop playsinline preload="none" poster="assets/video/go2.jpg"
+                     aria-label="Le Unitree Go2 marche dans Isaac Lab après 37 400 itérations, en gros plan, puis dans Gazebo sous ROS 2"
+                     data-chapters='[[0, "Isaac Lab · 37 400 itérations"], [4.1, "Isaac Lab · gros plan"], [8.7, "Gazebo · ROS 2 Humble"]]'>
+                <source src="assets/video/go2.webm" type="video/webm">
+                <source src="assets/video/go2.mp4" type="video/mp4">
+              </video>
+              <span class="card__badge mono" data-video-label>Isaac Lab · 37 400 itérations</span>
+            </div>
             <div class="card__body">
               <p class="card__cat mono">Simulation et RL</p>
               <h3>Locomotion du Unitree Go2</h3>
-              <p>Politique de marche entraînée par PPO dans Isaac Lab, sur sol plat puis terrain accidenté avec curriculum. Récompenses réglées pour suivre la consigne de vitesse en limitant l'effort.</p>
-              <ul class="tags"><li>Isaac Lab</li><li>PPO</li><li>PyTorch</li></ul>
+              <p>Politique de marche entraînée par PPO dans Isaac Lab, sur sol plat puis terrain accidenté avec curriculum. Récompenses réglées pour suivre la consigne de vitesse en limitant l'effort. Déployée ensuite sous ROS 2 dans Gazebo : nœud de politique à 50 Hz, régulateur PD à 200 Hz.</p>
+              <ul class="tags"><li>Isaac Lab</li><li>PPO</li><li>PyTorch</li><li>ROS 2</li><li>Gazebo</li></ul>
               <div class="card__links"><a href="https://github.com/lacinasidibe114-sudo/my_robot" target="_blank" rel="noopener">my_robot <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
