@@ -68,10 +68,10 @@ export const REPOS = [
     tags: ["MoveIt 2", "URDF", "Gazebo"],
   },
   {
-    slug: "my_robot", cat: "sim",
+    slug: "RL_LEARNING", cat: "sim",
     title: "Locomotion Go2 par RL",
-    desc: "Extension Isaac Lab : PPO RSL-RL, terrains plat et accidenté avec curriculum, récompenses ajustées.",
-    tags: ["Isaac Lab", "PPO", "PyTorch"],
+    desc: "Extension Isaac Lab : PPO RSL-RL, terrains plat et accidenté avec curriculum, puis déploiement sous ROS 2 dans Gazebo.",
+    tags: ["Isaac Lab", "PPO", "ROS 2"],
   },
   {
     slug: "Drone", cat: "sim", status: "wip",
