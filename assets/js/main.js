@@ -336,8 +336,10 @@ initVisuals();
 initFlagship();
 cardVideos();
 
-/* Vidéos des cartes : muettes, en boucle, lues seulement quand elles sont visibles. Si le visiteur demande moins
-   d'animations, rien ne démarre seul : les commandes de lecture s'affichent. Le badge suit la partie montrée. */
+/* Vidéos des cartes : muettes, en boucle et lancées par l'attribut autoplay (elles bougent même si ce script
+   arrive en retard). Ici : badge synchronisé avec la partie montrée, pause hors de l'écran, reprise à l'écran.
+   Si le navigateur refuse la lecture (économie d'énergie), les commandes s'affichent. Moins d'animations demandé :
+   aucune lecture automatique (déjà retirée dans la page), commandes visibles. */
 function cardVideos() {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   $$("video[data-video]").forEach((video) => {
@@ -350,9 +352,10 @@ function cardVideos() {
         if (label.textContent !== current) label.textContent = current;
       });
     }
-    if (still) { video.controls = true; return; }
+    if (still) { video.autoplay = false; video.pause(); video.controls = true; return; }
+    const play = () => video.play().catch(() => { video.controls = true; });
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) video.play().catch(() => {});
+      if (e.isIntersecting) play();
       else video.pause();
     }, { threshold: 0.25 }).observe(video);
   });
