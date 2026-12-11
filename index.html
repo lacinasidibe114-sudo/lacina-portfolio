@@ -415,11 +415,11 @@
 
           <article class="card card--feature" data-card>
             <div class="card__visual">
-              <video data-video autoplay muted loop playsinline poster="assets/video/go2.jpg"
-                     aria-label="Le Unitree Go2 marche dans Isaac Lab après 37 400 itérations, en gros plan, puis dans Gazebo sous ROS 2"
-                     data-chapters='[[0, "Isaac Lab · 37 400 itérations"], [4.1, "Isaac Lab · gros plan"], [8.7, "Gazebo · ROS 2 Humble"]]'>
-                <source src="assets/video/go2.webm" type="video/webm">
-                <source src="assets/video/go2.mp4" type="video/mp4">
+              <video data-video autoplay muted loop playsinline poster="assets/video/go2_v2.jpg"
+                     aria-label="Le Unitree Go2, version 2 entraînée en 6 200 itérations, marche sur ses quatre pattes dans Isaac Lab, de profil puis en gros plan, puis dans Gazebo sous ROS 2"
+                     data-chapters='[[0, "Isaac Lab · V2, 6 200 itérations"], [4.1, "Isaac Lab · gros plan"], [8.7, "Gazebo · ROS 2 Humble"]]'>
+                <source src="assets/video/go2_v2.webm" type="video/webm">
+                <source src="assets/video/go2_v2.mp4" type="video/mp4">
               </video>
               <script>
                 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -427,13 +427,13 @@
                   v.removeAttribute("autoplay"); v.autoplay = false; v.controls = true;
                 }
               </script>
-              <span class="card__badge mono" data-video-label>Isaac Lab · 37 400 itérations</span>
+              <span class="card__badge mono" data-video-label>Isaac Lab · V2, 6 200 itérations</span>
             </div>
             <div class="card__body">
               <p class="card__cat mono">Simulation et RL</p>
               <h3>Locomotion du Unitree Go2</h3>
-              <p>Politique de marche entraînée par PPO dans Isaac Lab, sur sol plat puis terrain accidenté avec curriculum. Récompenses réglées pour suivre la consigne de vitesse en limitant l'effort. Déployée ensuite sous ROS 2 dans Gazebo : nœud de politique à 50 Hz, régulateur PD à 200 Hz.</p>
-              <ul class="tags"><li>Isaac Lab</li><li>PPO</li><li>PyTorch</li><li>ROS 2</li><li>Gazebo</li></ul>
+              <p>Politique de marche apprise par PPO dans Isaac Lab, sur sol plat puis terrain accidenté avec curriculum. V2 : reward shaping et randomisation de domaine ; en 6 200 itérations, il marche sur ses quatre pattes, là où la V1 s'appuyait sur un genou. Dans Gazebo sous ROS 2 : 10 essais sur 10 sans chute.</p>
+              <ul class="tags"><li>Isaac Lab</li><li>PPO</li><li>Reward shaping</li><li>PyTorch</li><li>ROS 2</li><li>Gazebo</li></ul>
               <div class="card__links"><a href="https://github.com/lacinasidibe114-sudo/RL_LEARNING" target="_blank" rel="noopener">RL_LEARNING <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>

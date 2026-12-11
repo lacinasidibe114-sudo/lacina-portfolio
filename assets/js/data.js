@@ -70,7 +70,7 @@ export const REPOS = [
   {
     slug: "RL_LEARNING", cat: "sim",
     title: "Locomotion Go2 par RL",
-    desc: "Extension Isaac Lab : PPO RSL-RL, terrains plat et accidenté avec curriculum, puis déploiement sous ROS 2 dans Gazebo.",
+    desc: "Extension Isaac Lab : PPO RSL-RL, reward shaping et randomisation de domaine, terrains plat et accidenté, puis déploiement sous ROS 2 dans Gazebo.",
     tags: ["Isaac Lab", "PPO", "ROS 2"],
   },
   {
